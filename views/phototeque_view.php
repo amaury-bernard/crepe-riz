@@ -1,7 +1,7 @@
 <?php
 // Récupère automatiquement toutes les images du dossier ../assets
-$dossier = __DIR__ . '/../assets/';
-$urlBase = '../assets/';
+$dossier = __DIR__ . '/../photos/';
+$urlBase = '../photos/';
 $photos  = glob($dossier . '*.{jpg,jpeg,png,webp,gif,avif,JPG,JPEG,PNG,WEBP}', GLOB_BRACE) ?: [];
 natcasesort($photos);
 
