@@ -15,7 +15,7 @@
   <header>
     <div class="conteneur entete">
       <a href="../index.php" class="logo">
-        <img src="../img/LogoCrepeRizRond.png" alt="Logo Crêpe Riz">
+        <img src="../assets/LogoCrepeRizRond.png" alt="Logo Crêpe Riz">
         <span>Crêpe Riz</span>
       </a>
       <nav>
