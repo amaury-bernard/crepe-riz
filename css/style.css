@@ -110,3 +110,36 @@ footer a:hover { color: var(--caramel); }
   .citation blockquote { font-size: 1.2rem; }
   .valeurs { grid-template-columns: 1fr; }
 }
+
+/* ===== Équipe ===== */
+.equipe {
+  max-width: 900px;
+  display: flex; flex-direction: column; gap: 48px;
+  padding: 40px 20px 80px;
+}
+.membre {
+  display: grid; grid-template-columns: 200px 1fr; gap: 36px;
+  align-items: center; text-align: left; padding: 32px;
+}
+.membre:nth-child(even) { grid-template-columns: 1fr 200px; }
+.membre:nth-child(even) .portrait { order: 2; }
+.membre .portrait {
+  width: 200px; height: 200px; border-radius: 12px;
+  object-fit: cover; border: 3px solid var(--caramel); display: block;
+}
+.membre .initiales {
+  display: flex; align-items: center; justify-content: center;
+  background: var(--vert); color: var(--fond);
+  font-family: "Cormorant Garamond", Georgia, serif; font-size: 3rem; font-weight: 700;
+}
+.membre h3 { font-size: 1.35rem; }
+.membre .role { margin: 2px 0 14px; font-size: 1.05rem; }
+.membre .specialite { margin-top: 14px; padding-top: 14px; border-top: 1px solid #ddd8cf; font-size: .92rem; }
+.membre .specialite strong { color: var(--vert); font-family: "Montserrat", Arial, sans-serif; }
+
+@media (max-width: 700px) {
+  .equipe { gap: 32px; }
+  .membre, .membre:nth-child(even) { grid-template-columns: 1fr; gap: 22px; padding: 26px 20px; text-align: center; }
+  .membre:nth-child(even) .portrait { order: 0; }
+  .membre .portrait { margin: 0 auto; width: 170px; height: 170px; }
+}
