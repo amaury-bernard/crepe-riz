@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Nos valeurs – Crêperie de l'Île de Ré</title>
+  <title>Nos valeurs – Crêpe Riz, crêperie de l'Île de Ré</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@400;700&family=Lora:ital,wght@0,400;0,600;1,400&family=Playfair+Display:ital,wght@1,400;1,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
@@ -14,7 +14,10 @@
   <!-- En-tête -->
   <header>
     <div class="conteneur entete">
-      <a href="../index.php" class="logo">Crêperie <span>de Ré</span></a>
+      <a href="../index.php" class="logo">
+        <img src="../img/LogoCrepeRizRond.png" alt="Logo Crêpe Riz">
+        <span>Crêpe Riz</span>
+      </a>
       <nav>
         <ul>
           <li><a href="../index.php">Accueil</a></li>
@@ -111,7 +114,7 @@
   <footer>
     <div class="conteneur pied">
       <div>
-        <h4>Crêperie de Ré</h4>
+        <h4>Crêpe Riz</h4>
         <p>Adresse à compléter<br>17 – Île de Ré</p>
       </div>
       <div>
@@ -123,7 +126,7 @@
         <p><a href="#">Facebook</a> · <a href="#">Instagram</a> · <a href="#">Twitter</a></p>
       </div>
     </div>
-    <p class="copyright">© <?php echo date('Y'); ?> Crêperie de Ré · <a href="mentions-legales.html">Mentions légales</a></p>
+    <p class="copyright">© <?php echo date('Y'); ?> Crêpe Riz · <a href="mentions-legales.html">Mentions légales</a></p>
   </footer>
 
 </body>
