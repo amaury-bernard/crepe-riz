@@ -15,7 +15,7 @@ $envoye  = (($_GET['envoye'] ?? '') === '1');
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
-    // Champ piège anti-robots (invisible pour les humains) : on fait semblant que tout va bien
+    // champ piège anti-robots (invisible pour les humains) : on fait semblant que tout va bien
     if (!empty($_POST['site_web'])) {
         header('Location: controller_livreOr.php?envoye=1#confirmation');
         exit;
@@ -37,7 +37,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-// Données envoyées à la vue
+// données envoyées à la vue
 $avisListe = Avis::getExemples();
 
 require __DIR__ . '/../views/LivreOr.php';
