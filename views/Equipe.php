@@ -66,10 +66,12 @@ function e(string $texte): string
           <?php else: ?>
             <div class="portrait initiales" aria-hidden="true"><?= e($membre->getInitiales()) ?></div>
           <?php endif; ?>
-          <h3><?= e($membre->getNom()) ?></h3>
+          <div class="infos">
+            <h3><?= e($membre->getNom()) ?></h3>
           <p class="accent role"><?= e($membre->getRole()) ?></p>
           <p><?= e($membre->getDescription()) ?></p>
           <p class="specialite"><strong>Sa préférée&nbsp;:</strong> <?= e($membre->getSpecialite()) ?></p>
+          </div>
         </article>
       <?php endforeach; ?>
     </section>
