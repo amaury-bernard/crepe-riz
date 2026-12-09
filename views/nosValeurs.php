@@ -22,8 +22,8 @@
         <ul>
           <li><a href="../index.php">Accueil</a></li>
           <li><a href="nosValeurs.php" class="actif">Nos valeurs</a></li>
-          <li><a href="carte.html">La carte</a></li>
-          <li><a href="menu-du-jour.html">Menu du jour</a></li>
+          <li><a href="carte.php">La carte</a></li>
+          <li><a href="menu-du-jour.php">Menu du jour</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
       </nav>

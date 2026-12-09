@@ -133,8 +133,8 @@ function etoiles(int $note): string
         <ul>
           <li><a href="../index.php">Accueil</a></li>
           <li><a href="nosValeurs.php">Nos valeurs</a></li>
-          <li><a href="carte.html">La carte</a></li>
-          <li><a href="menu-du-jour.html">Menu du jour</a></li>
+          <li><a href="../views/carte.php">La carte</a></li>
+          <li><a href="../views/menu-du-jour.php">Menu du jour</a></li>
           <li><a href="controller_livreOr.php" class="actif">Livre d'or</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
