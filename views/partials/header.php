@@ -24,6 +24,7 @@ $menu = [
     'carte'      => 'La carte',
     'menu'       => 'Menu du jour',
     'phototeque' => 'Photothèque',
+    'fournisseurs' => 'Nos fournisseurs',
     'livreor'    => "Livre d'or",
     'contact'    => 'Contact',
 ];
