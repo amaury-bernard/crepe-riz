@@ -21,13 +21,10 @@ $classeBody = $classeBody ?? '';
 // Le menu : identifiant de page => texte affiché
 $menu = [
     'accueil'    => 'Accueil',
-    'valeurs'    => 'Nos valeurs',
     'carte'      => 'La carte',
     'menu'       => 'Menu du jour',
     'phototeque' => 'Photothèque',
     'livreor'    => "Livre d'or",
-    'equipe' => 'Notre équipe',
-    'newsletter' => 'Newsletter',
     'contact'    => 'Contact',
 ];
 ?>

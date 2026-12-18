@@ -11,13 +11,11 @@ define('CREPE_RIZ', true); // permet aux vues de vérifier qu'on passe bien par 
 
 // page demandée => fichier à charger
 $routes = [
-    'accueil'     => 'views/accueil.php',
-    'valeurs'     => 'views/nosValeurs.php',
+    'accueil'     => 'controllers/controller_accueil.php',
     'carte'       => 'controllers/controller_carte.php',
     'menu'        => 'views/menu-du-jour.php',
     'phototeque'  => 'controllers/phototeque_controller.php',
     'livreor'     => 'controllers/controller_livreOr.php',
-    'equipe'      => 'controllers/controller_equipe.php',
     'newsletter'  => 'controllers/controller_newsletter.php',
     'contact'     => 'controllers/controller_contact.php',
     // pages pas encore réalisées
@@ -26,6 +24,13 @@ $routes = [
 ];
 
 $page = (string) ($_GET['page'] ?? 'accueil');
+
+// anciennes pages devenues des parties de l'accueil : on redirige vers la bonne partie
+$ancres = ['valeurs' => 'valeurs', 'equipe' => 'equipe'];
+if (isset($ancres[$page])) {
+    header('Location: index.php#' . $ancres[$page], true, 301);
+    exit;
+}
 
 // page inconnue => retour à l'accueil (on n'inclut jamais un fichier choisi par l'utilisateur)
 if (!array_key_exists($page, $routes)) {

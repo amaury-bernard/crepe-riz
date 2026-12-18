@@ -502,3 +502,13 @@ outline: none; border-color: var(--vert); box-shadow: 0 0 0 3px rgba(94, 116, 10
 .contact { grid-template-columns: 1fr; padding: 40px 20px 60px; }
 .champs-cote { grid-template-columns: 1fr; }
 }
+
+
+/* ===== Page d'accueil : parties « Nos valeurs » et « Notre équipe » ===== */
+.section-accueil { padding: 70px 0 0; scroll-margin-top: 20px; }
+.fond-sable { background: var(--sable); }
+.section-accueil .section-titre { font-size: 2.4rem; }
+.section-intro { max-width: 720px; margin: 0 auto; text-align: center; font-size: 1.05rem; }
+.fond-sable .carte { background: var(--fond); }
+.section-accueil .valeurs { padding-top: 40px; }
+.section-accueil .equipe { margin: 0 auto; }
