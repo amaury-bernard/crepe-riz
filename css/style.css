@@ -384,11 +384,11 @@ footer a:hover { color: var(--caramel); }
 }
 
 
-/* ===== Barre de navigation commune (7 liens) ===== */
+/* ===== Barre de navigation commune (8 liens) ===== */
 .entete { gap: 16px; }
-nav ul { gap: 18px; }
-nav a { font-size: .9rem; white-space: nowrap; }
-@media (max-width: 1100px) {
+nav ul { gap: 14px; }
+nav a { font-size: .85rem; white-space: nowrap; }
+@media (max-width: 1200px) {
   .entete { justify-content: center; }
 }
 
@@ -424,3 +424,29 @@ nav a { font-size: .9rem; white-space: nowrap; }
   .membre:nth-child(even) .portrait { order: 0; }
   .membre .portrait { margin: 0 auto; width: 170px; height: 170px; }
 }
+
+/* ===== Newsletter ===== */
+.cache { position: absolute; left: -9999px; }
+button.bouton { border: none; cursor: pointer; font-family: "Montserrat", Arial, sans-serif; font-weight: 700; font-size: 1rem; }
+
+.page-newsletter .formulaire h2 { font-size: 1.8rem; margin-bottom: 20px; }
+.champ input[type="email"] {
+  width: 100%; padding: 12px 14px; border: 1px solid #d3cdc2; border-radius: 6px;
+  background: var(--fond); color: var(--texte); font-family: "Lora", Georgia, serif; font-size: 1rem;
+}
+.champ input[type="email"]:focus { outline: none; border-color: var(--vert); box-shadow: 0 0 0 3px rgba(94, 116, 102, .25); }
+.champ.en-erreur input[type="email"] { border-color: #a63d2f; }
+.facultatif { font-weight: 400; opacity: .7; }
+.mention { margin-top: 16px; font-size: .85rem; opacity: .8; }
+
+.zone-lettres { padding: 30px 20px 70px; }
+.liste-lettres { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+.date-lettre { font-family: "Playfair Display", Georgia, serif; font-style: italic; color: var(--caramel); margin-bottom: 6px; }
+.lettre h3 { margin-bottom: 8px; }
+
+.form-pied { display: flex; gap: 8px; margin-bottom: 8px; }
+.form-pied input {
+  flex: 1; min-width: 0; padding: 9px 12px; border: 1px solid #d3cdc2; border-radius: 6px;
+  background: var(--fond); font-family: "Lora", Georgia, serif;
+}
+.form-pied .bouton { padding: 9px 16px; font-size: .9rem; }
