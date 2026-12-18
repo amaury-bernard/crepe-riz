@@ -106,7 +106,6 @@ function trouverImage(array $mots): ?string {
         <div class="contenu">
           <p class="produit"><?= htmlspecialchars($f['produit']) ?></p>
           <h3><?= htmlspecialchars($f['nom']) ?></h3>
-          <p class="lieu"><?= htmlspecialchars($f['lieu']) ?></p>
           <p><?= htmlspecialchars($f['texte']) ?></p>
         </div>
       </article>
