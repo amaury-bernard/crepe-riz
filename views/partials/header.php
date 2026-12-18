@@ -26,6 +26,7 @@ $menu = [
     'menu'       => 'Menu du jour',
     'phototeque' => 'Photothèque',
     'livreor'    => "Livre d'or",
+    'newsletter' => 'Newsletter',
     'contact'    => 'Contact',
 ];
 ?>
