@@ -12,7 +12,7 @@ class Membre
         private string $role,
         private string $description,
         private string $specialite,
-        private string $photo = ''   // ex. 'assets/equipe/armelle.jpg' (vide = initiales affichées)
+        private string $photo = ''   // ex. 'assets/armelle.jpg' (vide = initiales affichées)
     ) {}
 
     public function getNom(): string         { return $this->nom; }
@@ -37,35 +37,35 @@ class Membre
                 'Fondatrice & crêpière en chef',
                 'Née à Saint-Martin-de-Ré, Armelle a appris le geste du billig en Bretagne avant de revenir sur l\'île ouvrir sa crêperie. C\'est elle qui compose la carte et goûte chaque nouvelle recette.',
                 'La complète œuf-jambon-emmental, bien dorée',
-                'assets/equipe/armelle.jpg'
+                'assets/armelle.jpg'
             ),
             new Membre(
                 'Tanguy Le Gall',
                 'Galettier',
                 'Breton d\'origine, Tanguy prépare la pâte de sarrasin chaque matin et surveille la cuisson des galettes. Il aime les garnitures de saison et les produits des producteurs voisins.',
                 'La galette aux poireaux de l\'île et saumon fumé',
-                'assets/equipe/tanguy.jpg'
+                'assets/tanguy.jpg'
             ),
             new Membre(
                 'Joséphine Mercier',
                 'Pâtissière',
                 'Joséphine fait mijoter le caramel au beurre salé, monte la chantilly et prépare les compotes. Elle invente aussi la crêpe du mois, très attendue des habitués.',
                 'La crêpe caramel beurre salé et fleur de sel',
-                'assets/equipe/josephine.jpg'
+                'assets/josephine.jpg'
             ),
             new Membre(
                 'Maël Bertin',
                 'Responsable de salle',
                 'Maël accueille chaque table avec le sourire, conseille les cidres et s\'occupe des réservations. Pour lui, un bon repas commence dès que l\'on s\'assoit en terrasse.',
                 'Un cidre brut bien frais avec une galette de saison',
-                'assets/equipe/mael.jpg'
+                'assets/mael.jpg'
             ),
             new Membre(
                 'Ronan Cadoret',
                 'Second de cuisine',
                 'Ancien marin-pêcheur de La Rochelle, Ronan a troqué le chalut pour le billig. Il prépare les soupes, les fonds de sauce et les garnitures, et connaît chaque producteur de l\'île par son prénom.',
                 'La galette aux sardines grillées',
-                'assets/equipe/ronan.jpg'
+                'assets/ronan.jpg'
             ),
         ];
     }
