@@ -2,16 +2,16 @@
 /**
  * MODÈLE – Photothèque
  *
- * Liste automatiquement les photos du dossier assets/ (pas de base de données).
- * Pour ajouter une photo, il suffit de la déposer dans assets/.
+ * Liste automatiquement les photos du dossier assets/photos/ (pas de base de données).
+ * Pour ajouter une photo, il suffit de la déposer dans assets/photos/.
  */
 class Phototeque
 {
     /** Dossier des photos, vu depuis le serveur (chemin disque) */
-    private const DOSSIER_DISQUE = __DIR__ . '/../assets/';
+    private const DOSSIER_DISQUE = __DIR__ . '/../assets/photos/';
 
     /** Dossier des photos, vu depuis le navigateur (relatif à index.php) */
-    private const DOSSIER_WEB = 'assets/';
+    private const DOSSIER_WEB = 'assets/photos/';
 
     /** Fichiers du dossier qui ne sont pas des photos de la galerie */
     private const EXCLUS = ['LogoCrepeRiz.jpeg', 'LogoCrepeRizRond.png'];
