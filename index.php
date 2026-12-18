@@ -18,8 +18,8 @@ $routes = [
     'phototeque'  => 'controllers/phototeque_controller.php',
     'livreor'     => 'controllers/controller_livreOr.php',
     'newsletter'  => 'controllers/controller_newsletter.php',
+    'contact'     => 'controllers/controller_contact.php',
     // pages pas encore réalisées
-    'contact'     => 'views/bientot.php',
     'reservation' => 'views/bientot.php',
     'mentions'    => 'views/bientot.php',
 ];
