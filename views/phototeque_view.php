@@ -34,12 +34,6 @@ require __DIR__ . '/partials/header.php';
       <?php endif; ?>
     </section>
 
-    <!-- Citation -->
-    <section class="citation">
-      <blockquote>« On mange d'abord avec les yeux, puis avec le cœur. »</blockquote>
-      <cite>— L'équipe de la crêperie</cite>
-    </section>
-
     <!-- Appel à l'action -->
     <section class="cta">
       <h2>Envie de goûter&nbsp;?</h2>
