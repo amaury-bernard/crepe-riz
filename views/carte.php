@@ -1,35 +1,8 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>La carte – Crêpe Riz, crêperie de l'Île de Ré</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@400;700&family=Lora:ital,wght@0,400;0,600;1,400&family=Playfair+Display:ital,wght@1,400;1,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/style.css">
-</head>
-<body>
-
-  <header>
-    <div class="conteneur entete">
-      <a href="../index.php" class="logo">
-        <img src="../assets/LogoCrepeRizRond.png" alt="Logo Crêpe Riz">
-        <span>Crêpe Riz</span>
-      </a>
-      <nav>
-        <ul>
-          <li><a href="../index.php">Accueil</a></li>
-          <li><a href="nosValeurs.php">Nos valeurs</a></li>
-          <li><a href="carte.php" class="actif">La carte</a></li>
-          <li><a href="menu-du-jour.php">Menu du jour</a></li>
-          <li><a href="../controllers/controller_livreOr.php">Livre d'or</a></li>
-          <li><a href="contact.html">Contact</a></li>
-        </ul>
-      </nav>
-      <a href="reservation.html" class="bouton">Réserver</a>
-    </div>
-  </header>
+<?php
+$titrePage  = 'La carte';
+$pageActive = 'carte';
+require __DIR__ . '/partials/header.php';
+?>
 
   <main>
     <section class="banniere">
@@ -50,8 +23,8 @@
         <h3>La carte</h3>
         <p>Nos galettes de sarrasin, nos crêpes sucrées au froment et nos menus.</p>
         <div class="actions">
-          <a href="../assets/pdf/carte.pdf" class="bouton" target="_blank">Consulter</a>
-          <a href="../assets/pdf/carte.pdf" class="bouton bouton-secondaire" download>Télécharger</a>
+          <a href="assets/pdf/carte.pdf" class="bouton" target="_blank">Consulter</a>
+          <a href="assets/pdf/carte.pdf" class="bouton bouton-secondaire" download>Télécharger</a>
         </div>
       </article>
 
@@ -62,8 +35,8 @@
         <h3>Les boissons</h3>
         <p>Cidres fermiers, vins de l'île, softs artisanaux et boissons chaudes.</p>
         <div class="actions">
-          <a href="../assets/pdf/boissons.pdf" class="bouton" target="_blank">Consulter</a>
-          <a href="../assets/pdf/boissons.pdf" class="bouton bouton-secondaire" download>Télécharger</a>
+          <a href="assets/pdf/boissons.pdf" class="bouton" target="_blank">Consulter</a>
+          <a href="assets/pdf/boissons.pdf" class="bouton bouton-secondaire" download>Télécharger</a>
         </div>
       </article>
 
@@ -73,7 +46,7 @@
       <div class="info">
         <h3>Menu du jour</h3>
         <p>En plus de la carte, une formule qui change chaque jour selon le marché et l'humeur du chef.</p>
-        <a href="menu-du-jour.php" class="lien-fleche">Voir le menu du jour →</a>
+        <a href="index.php?page=menu" class="lien-fleche">Voir le menu du jour →</a>
       </div>
       <div class="info">
         <h3>Allergènes</h3>
@@ -85,11 +58,12 @@
     <section class="cta">
       <h2>Une petite faim&nbsp;?</h2>
       <p>Réservez votre table en terrasse, on s'occupe du reste.</p>
-      <a href="reservation.html" class="bouton">Réserver une table</a>
+      <a href="index.php?page=reservation" class="bouton">Réserver une table</a>
     </section>
     -->
   </main>
 
+<<<<<<< HEAD
   <footer>
     <div class="conteneur pied">
       <div>
@@ -117,6 +91,9 @@
     </div>
     <p class="copyright">© <?= date('Y') ?> Crêpe Riz · <a href="mentions-legales.html">Mentions légales</a></p>
   </footer>
+=======
+  <?php require __DIR__ . '/partials/footer.php'; ?>
+>>>>>>> 68a2ce2a0f3ae4a7d2f68b162858b9784b79a49c
 
 </body>
 </html>

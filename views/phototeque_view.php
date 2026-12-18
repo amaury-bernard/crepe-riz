@@ -1,47 +1,9 @@
 <?php
-// Récupère automatiquement toutes les images du dossier ../assets
-$dossier = __DIR__ . '/../assets/';
-$urlBase = '../assets/';
-$photos  = glob($dossier . '*.{jpg,jpeg,png,webp,gif,avif,JPG,JPEG,PNG,WEBP}', GLOB_BRACE) ?: [];
-natcasesort($photos);
-
-// Transforme "galette-complete_01.jpg" en "Galette complete 01"
-function legende(string $chemin): string {
-    $nom = pathinfo($chemin, PATHINFO_FILENAME);
-    $nom = trim(preg_replace('/[-_]+/', ' ', $nom));
-    return mb_strtoupper(mb_substr($nom, 0, 1)) . mb_substr($nom, 1);
-}
+// $photos est fourni par le contrôleur (models/phototeque_model.php)
+$titrePage  = 'Photothèque';
+$pageActive = 'phototeque';
+require __DIR__ . '/partials/header.php';
 ?>
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Photothèque – Crêperie de l'Île de Ré</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/style.css">
-</head>
-<body>
-
-  <!-- En-tête -->
-  <header>
-    <div class="conteneur entete">
-      <a href="../index.php" class="logo">Crêpe-Riz</a>
-      <nav>
-        <ul>
-          <li><a href="../index.php">Accueil</a></li>
-          <li><a href="nosValeurs.php">Nos valeurs</a></li>
-          <li><a href="phototeque_view.php" class="actif">Photothèque</a></li>
-          <li><a href="carte.html">La carte</a></li>
-          <li><a href="menu-du-jour.html">Menu du jour</a></li>
-          <li><a href="contact.html">Contact</a></li>
-        </ul>
-      </nav>
-      <a href="reservation.html" class="bouton">Réserver</a>
-    </div>
-  </header>
 
   <main>
     <!-- Bannière -->
@@ -61,13 +23,10 @@ function legende(string $chemin): string {
         <p class="galerie-vide">Les photos arrivent bientôt. Revenez nous voir&nbsp;!</p>
       <?php else: ?>
         <div class="galerie">
-          <?php foreach ($photos as $i => $photo):
-            $fichier = basename($photo);
-            $src     = $urlBase . rawurlencode($fichier);
-          ?>
+          <?php foreach ($photos as $i => $photo): ?>
           <figure>
-            <a href="<?= htmlspecialchars($src) ?>" data-index="<?= $i ?>">
-              <img src="<?= htmlspecialchars($src) ?>" alt="<?= htmlspecialchars($texte) ?>" loading="lazy">
+            <a href="<?= htmlspecialchars($photo['src']) ?>" data-index="<?= $i ?>" data-legende="<?= htmlspecialchars($photo['legende']) ?>">
+              <img src="<?= htmlspecialchars($photo['src']) ?>" alt="<?= htmlspecialchars($photo['legende']) ?>" loading="lazy">
             </a>
           </figure>
           <?php endforeach; ?>
@@ -85,7 +44,7 @@ function legende(string $chemin): string {
     <section class="cta">
       <h2>Envie de goûter&nbsp;?</h2>
       <p>Réservez votre table en terrasse et laissez-vous porter par l'air marin.</p>
-      <a href="reservation.html" class="bouton">Réserver une table</a>
+      <a href="index.php?page=reservation" class="bouton">Réserver une table</a>
     </section>
   </main>
 
@@ -98,6 +57,7 @@ function legende(string $chemin): string {
     <button class="suiv" aria-label="Photo suivante">&#8250;</button>
   </div>
 
+<<<<<<< HEAD
   <!-- Pied de page -->
   <footer>
     <div class="conteneur pied">
@@ -126,6 +86,9 @@ function legende(string $chemin): string {
     </div>
     <p class="copyright">© <?php echo date('Y'); ?> Crêperie de Ré · <a href="mentions-legales.html">Mentions légales</a></p>
   </footer>
+=======
+  <?php require __DIR__ . '/partials/footer.php'; ?>
+>>>>>>> 68a2ce2a0f3ae4a7d2f68b162858b9784b79a49c
 
   <script>
     (function () {
