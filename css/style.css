@@ -512,3 +512,13 @@ outline: none; border-color: var(--vert); box-shadow: 0 0 0 3px rgba(94, 116, 10
 .fond-sable .carte { background: var(--fond); }
 .section-accueil .valeurs { padding-top: 40px; }
 .section-accueil .equipe { margin: 0 auto; }
+
+
+/* ===== Page « Nos fournisseurs » (déplacé depuis la vue) ===== */
+.fournisseurs { padding-block: 2.5rem; }
+.fournisseur { overflow: hidden; padding: 0; }
+.fournisseur .photo { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+.fournisseur .photo-vide { display: flex; align-items: center; justify-content: center; aspect-ratio: 4 / 3; background: rgba(0,0,0,.05); font-family: 'Lora', serif; opacity: .6; }
+.fournisseur .contenu { padding: 1.25rem 1.5rem 1.5rem; }
+.fournisseur .produit { font-size: .8rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; opacity: .7; margin: 0 0 .25rem; }
+.fournisseur .lieu { font-size: .9rem; opacity: .75; margin: 0 0 .75rem; }

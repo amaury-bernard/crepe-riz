@@ -23,7 +23,9 @@ $menu = [
     'accueil'    => 'Accueil',
     'carte'      => 'La carte',
     'menu'       => 'Menu du jour',
+    'evenements' => 'Événements',
     'phototeque' => 'Photothèque',
+    'fournisseurs' => 'Nos fournisseurs',
     'livreor'    => "Livre d'or",
     'contact'    => 'Contact',
 ];
