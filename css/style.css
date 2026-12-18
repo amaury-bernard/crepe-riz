@@ -233,6 +233,7 @@ footer a:hover { color: var(--caramel); }
 }
 .sociaux a:hover { background: var(--vert); color: var(--fond); border-color: var(--vert); transform: translateY(-2px); }
 .sociaux svg { width: 20px; height: 20px; fill: currentColor; }
+.sociaux svg.contour { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
 .copyright { text-align: center; border-top: 1px solid #ddd8cf; padding-top: 18px; font-size: 0.85rem; }
 
