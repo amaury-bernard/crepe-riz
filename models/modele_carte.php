@@ -11,8 +11,8 @@ class Carte
     /** Dossier des PDF, vu depuis le serveur (chemin disque) */
     private const DOSSIER_DISQUE = __DIR__ . '/../assets/pdf/';
 
-    /** Dossier des PDF, vu depuis le navigateur (relatif au contrôleur) */
-    private const DOSSIER_WEB = '../assets/pdf/';
+    /** Dossier des PDF, vu depuis le navigateur (relatif à index.php) */
+    private const DOSSIER_WEB = 'assets/pdf/';
 
     /**
      * Liste des documents proposés, indexés par un identifiant court (utilisé dans l'URL).

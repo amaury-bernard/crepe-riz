@@ -17,7 +17,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     // champ piège anti-robots (invisible pour les humains) : on fait semblant que tout va bien
     if (!empty($_POST['site_web'])) {
-        header('Location: controller_livreOr.php?envoye=1#confirmation');
+        header('Location: index.php?page=livreor&envoye=1#confirmation');
         exit;
     }
 
@@ -32,7 +32,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if (empty($erreurs) && $avis->enregistrer()) {
         // Succès (simulé) : on redirige vers la page avec le message de confirmation
-        header('Location: controller_livreOr.php?envoye=1#confirmation');
+        header('Location: index.php?page=livreor&envoye=1#confirmation');
         exit;
     }
 }
