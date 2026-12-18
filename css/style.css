@@ -232,3 +232,195 @@ footer a:hover { color: var(--caramel); }
   .citation blockquote { font-size: 1.2rem; }
   .valeurs { grid-template-columns: 1fr; }
 }
+
+
+/* ===== Page « La carte » ===== */
+.bouton-secondaire { background: transparent; color: var(--vert); box-shadow: inset 0 0 0 2px var(--vert); }
+.bouton-secondaire:hover { background: var(--caramel); color: var(--fond); box-shadow: inset 0 0 0 2px var(--caramel); }
+
+.documents {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px; padding: 40px 20px 60px;
+}
+.document { display: flex; flex-direction: column; }
+.document p { flex: 1; margin-bottom: 20px; }
+.document .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+.infos-carte {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px; padding: 0 20px 70px;
+}
+.infos-carte .info { border-left: 4px solid var(--caramel); padding: 6px 0 6px 20px; }
+.infos-carte h3 { font-size: 1.15rem; margin-bottom: 6px; }
+.lien-fleche { display: inline-block; margin-top: 10px; font-family: "Montserrat", Arial, sans-serif; font-weight: 700; font-size: .9rem; color: var(--vert); }
+.lien-fleche:hover { color: var(--caramel); }
+.date-du-jour { font-family: "Playfair Display", Georgia, serif; font-style: italic; color: var(--vert); margin-bottom: 8px; }
+.zone-menu { padding: 60px 20px 70px; }
+.menu-du-jour { max-width: 560px; margin: 0 auto; text-align: center; }
+.menu-du-jour h2 { font-size: 2rem; margin-bottom: 18px; }
+.menu-du-jour ul { list-style: none; margin-bottom: 14px; }
+.menu-du-jour li { padding: 10px 0; border-bottom: 1px dashed #d3cdc2; }
+.menu-du-jour li span { display: block; font-family: "Montserrat", Arial, sans-serif; font-weight: 700; font-size: .85rem; color: var(--vert); }
+.menu-du-jour .prix { font-size: 1.8rem; margin-bottom: 20px; }
+
+@media (max-width: 700px) {
+  .document .actions .bouton { flex: 1; text-align: center; }
+}
+
+
+/* ===== Page « Livre d'or » (déplacé depuis views/LivreOr.php) ===== */
+/* ===== Livre d'or : styles propres à cette page (charte graphique) ===== */
+.page-livre-or h1,
+.page-livre-or h2,
+.page-livre-or h3 { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 600; }
+.page-livre-or main { font-family: "Lora", Georgia, serif; }
+
+.page-livre-or .banniere h1 { font-weight: 700; }
+.page-livre-or .banniere p  { font-family: "Montserrat", Arial, sans-serif; font-size: 1rem; }
+
+.section-titre { text-align: center; font-size: 2rem; margin-bottom: 8px; }
+.section-sous-titre {
+  text-align: center; font-family: "Montserrat", Arial, sans-serif;
+  color: var(--vert); font-weight: 700; margin-bottom: 30px;
+}
+
+/* --- Formulaire --- */
+.zone-formulaire { padding: 60px 20px 30px; }
+.formulaire {
+  background: var(--sable); border-radius: 10px; border-top: 4px solid var(--vert);
+  max-width: 680px; margin: 0 auto; padding: 32px 28px;
+}
+.champ { margin-bottom: 22px; }
+.champ > label, .champ > .libelle {
+  display: block; margin-bottom: 8px;
+  font-family: "Montserrat", Arial, sans-serif; font-weight: 700; font-size: .95rem;
+}
+.champ input[type="text"], .champ textarea {
+  width: 100%; padding: 12px 14px; border: 1px solid #d3cdc2; border-radius: 6px;
+  background: var(--fond); color: var(--texte);
+  font-family: "Lora", Georgia, serif; font-size: 1rem;
+  transition: border-color .2s, box-shadow .2s;
+}
+.champ textarea { min-height: 150px; resize: vertical; }
+.champ input[type="text"]:focus, .champ textarea:focus {
+  outline: none; border-color: var(--vert); box-shadow: 0 0 0 3px rgba(94, 116, 102, .25);
+}
+.champ.en-erreur input[type="text"], .champ.en-erreur textarea { border-color: #a63d2f; }
+.message-erreur { color: #a63d2f; font-size: .9rem; margin-top: 6px; }
+.compteur { text-align: right; font-size: .8rem; opacity: .7; margin-top: 4px; }
+
+/* Notation par étoiles (100 % CSS) */
+.etoiles { display: inline-flex; flex-direction: row-reverse; justify-content: flex-end; }
+.etoiles input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.etoiles label {
+  font-size: 2rem; line-height: 1; cursor: pointer; padding: 0 3px;
+  color: #cfc8bb; transition: color .15s, transform .15s;
+}
+.etoiles label:hover,
+.etoiles label:hover ~ label,
+.etoiles input:checked ~ label { color: var(--caramel); }
+.etoiles label:hover { transform: scale(1.15); }
+.etoiles input:focus-visible + label { outline: 2px solid var(--vert); outline-offset: 2px; border-radius: 4px; }
+
+/* Champ piège anti-robots, caché aux humains */
+.piege { position: absolute; left: -9999px; height: 0; overflow: hidden; }
+
+.page-livre-or button.bouton {
+  border: none; cursor: pointer; font-family: "Montserrat", Arial, sans-serif;
+  font-weight: 700; font-size: 1rem;
+}
+
+/* Confirmation (simulée) */
+.confirmation {
+  max-width: 680px; margin: 0 auto 30px; padding: 18px 22px;
+  background: var(--sable); border-left: 5px solid var(--vert); border-radius: 6px;
+  display: flex; gap: 14px; align-items: flex-start;
+}
+.confirmation .pastille {
+  flex: 0 0 auto; width: 34px; height: 34px; border-radius: 50%;
+  background: var(--vert); color: var(--fond);
+  display: flex; align-items: center; justify-content: center; font-weight: 700;
+}
+.confirmation strong { font-family: "Montserrat", Arial, sans-serif; display: block; margin-bottom: 2px; }
+
+/* --- Liste d'avis --- */
+.zone-avis { padding: 30px 20px 70px; }
+.liste-avis {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px;
+}
+.avis {
+  background: var(--sable); border-radius: 10px; padding: 26px 24px;
+  border-top: 4px solid var(--vert); transition: border-color .2s, transform .2s;
+}
+.avis:hover { border-top-color: var(--caramel); transform: translateY(-3px); }
+.avis .note { color: var(--caramel); font-size: 1.3rem; letter-spacing: 2px; margin-bottom: 10px; }
+.avis blockquote { font-style: italic; margin-bottom: 16px; }
+.avis .auteur { font-family: "Montserrat", Arial, sans-serif; font-weight: 700; font-size: .95rem; }
+.avis .date { font-family: "Playfair Display", Georgia, serif; font-style: italic; color: var(--caramel); font-size: .95rem; }
+
+@media (max-width: 700px) {
+  .formulaire { padding: 24px 18px; }
+  .section-titre { font-size: 1.7rem; }
+}
+
+
+/* ===== Page d'accueil – Vidéo de présentation ===== */
+.video-presentation {
+  display: grid; grid-template-columns: 1fr 1.6fr; gap: 48px;
+  align-items: center; padding: 70px 20px;
+}
+.video-texte h2 { font-size: 2.4rem; line-height: 1.2; margin-bottom: 14px; }
+.video-texte p { margin-bottom: 12px; }
+.video-texte .accent { font-family: "Playfair Display", Georgia, serif; font-style: italic; color: var(--caramel); font-size: 1.15rem; }
+.boutons { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 24px; }
+.video-cadre { background: var(--sable); padding: 12px; border-radius: 12px; border-top: 4px solid var(--vert); }
+.video-cadre video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 8px; background: var(--texte); object-fit: cover; }
+.lien-valeurs a { font-family: "Montserrat", Arial, sans-serif; font-weight: 700; color: var(--vert); transition: color .2s; }
+.lien-valeurs a:hover { color: var(--caramel); }
+
+@media (max-width: 900px) {
+  .video-presentation { grid-template-columns: 1fr; gap: 30px; padding: 50px 20px; text-align: center; }
+  .boutons { justify-content: center; }
+}
+
+
+/* ===== Barre de navigation commune (7 liens) ===== */
+.entete { gap: 16px; }
+nav ul { gap: 18px; }
+nav a { font-size: .9rem; white-space: nowrap; }
+@media (max-width: 1100px) {
+  .entete { justify-content: center; }
+}
+
+/* ===== Équipe ===== */
+.equipe {
+  max-width: 900px;
+  display: flex; flex-direction: column; gap: 48px;
+  padding: 40px 20px 80px;
+}
+.membre {
+  display: grid; grid-template-columns: 200px 1fr; gap: 36px;
+  align-items: center; text-align: left; padding: 32px;
+}
+.membre:nth-child(even) { grid-template-columns: 1fr 200px; }
+.membre:nth-child(even) .portrait { order: 2; }
+.membre .portrait {
+  width: 200px; height: 200px; border-radius: 12px;
+  object-fit: cover; border: 3px solid var(--caramel); display: block;
+}
+.membre .initiales {
+  display: flex; align-items: center; justify-content: center;
+  background: var(--vert); color: var(--fond);
+  font-family: "Cormorant Garamond", Georgia, serif; font-size: 3rem; font-weight: 700;
+}
+.membre h3 { font-size: 1.35rem; }
+.membre .role { margin: 2px 0 14px; font-size: 1.05rem; }
+.membre .specialite { margin-top: 14px; padding-top: 14px; border-top: 1px solid #ddd8cf; font-size: .92rem; }
+.membre .specialite strong { color: var(--vert); font-family: "Montserrat", Arial, sans-serif; }
+
+@media (max-width: 700px) {
+  .equipe { gap: 32px; }
+  .membre, .membre:nth-child(even) { grid-template-columns: 1fr; gap: 22px; padding: 26px 20px; text-align: center; }
+  .membre:nth-child(even) .portrait { order: 0; }
+  .membre .portrait { margin: 0 auto; width: 170px; height: 170px; }
+}

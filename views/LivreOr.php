@@ -15,133 +15,12 @@ function etoiles(int $note): string
 {
     return str_repeat('★', $note) . str_repeat('☆', 5 - $note);
 }
+
+$titrePage  = 'Livre d\'or';
+$pageActive = 'livreor';
+$classeBody = 'page-livre-or';
+require __DIR__ . '/partials/header.php';
 ?>
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Livre d'or – Crêperie de l'Île de Ré</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@400;700&family=Open+Sans:wght@400;600&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/style.css">
-
-  <style>
-    /* ===== Livre d'or : styles propres à cette page (charte graphique) ===== */
-    .page-livre-or h1,
-    .page-livre-or h2,
-    .page-livre-or h3 { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 600; }
-    .page-livre-or main { font-family: "Lora", Georgia, serif; }
-
-    .page-livre-or .banniere h1 { font-weight: 700; }
-    .page-livre-or .banniere p  { font-family: "Montserrat", Arial, sans-serif; font-size: 1rem; }
-
-    .section-titre { text-align: center; font-size: 2rem; margin-bottom: 8px; }
-    .section-sous-titre {
-      text-align: center; font-family: "Montserrat", Arial, sans-serif;
-      color: var(--vert); font-weight: 700; margin-bottom: 30px;
-    }
-
-    /* --- Formulaire --- */
-    .zone-formulaire { padding: 60px 20px 30px; }
-    .formulaire {
-      background: var(--sable); border-radius: 10px; border-top: 4px solid var(--vert);
-      max-width: 680px; margin: 0 auto; padding: 32px 28px;
-    }
-    .champ { margin-bottom: 22px; }
-    .champ > label, .champ > .libelle {
-      display: block; margin-bottom: 8px;
-      font-family: "Montserrat", Arial, sans-serif; font-weight: 700; font-size: .95rem;
-    }
-    .champ input[type="text"], .champ textarea {
-      width: 100%; padding: 12px 14px; border: 1px solid #d3cdc2; border-radius: 6px;
-      background: var(--fond); color: var(--texte);
-      font-family: "Lora", Georgia, serif; font-size: 1rem;
-      transition: border-color .2s, box-shadow .2s;
-    }
-    .champ textarea { min-height: 150px; resize: vertical; }
-    .champ input[type="text"]:focus, .champ textarea:focus {
-      outline: none; border-color: var(--vert); box-shadow: 0 0 0 3px rgba(94, 116, 102, .25);
-    }
-    .champ.en-erreur input[type="text"], .champ.en-erreur textarea { border-color: #a63d2f; }
-    .message-erreur { color: #a63d2f; font-size: .9rem; margin-top: 6px; }
-    .compteur { text-align: right; font-size: .8rem; opacity: .7; margin-top: 4px; }
-
-    /* Notation par étoiles (100 % CSS) */
-    .etoiles { display: inline-flex; flex-direction: row-reverse; justify-content: flex-end; }
-    .etoiles input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-    .etoiles label {
-      font-size: 2rem; line-height: 1; cursor: pointer; padding: 0 3px;
-      color: #cfc8bb; transition: color .15s, transform .15s;
-    }
-    .etoiles label:hover,
-    .etoiles label:hover ~ label,
-    .etoiles input:checked ~ label { color: var(--caramel); }
-    .etoiles label:hover { transform: scale(1.15); }
-    .etoiles input:focus-visible + label { outline: 2px solid var(--vert); outline-offset: 2px; border-radius: 4px; }
-
-    /* Champ piège anti-robots, caché aux humains */
-    .piege { position: absolute; left: -9999px; height: 0; overflow: hidden; }
-
-    .page-livre-or button.bouton {
-      border: none; cursor: pointer; font-family: "Montserrat", Arial, sans-serif;
-      font-weight: 700; font-size: 1rem;
-    }
-
-    /* Confirmation (simulée) */
-    .confirmation {
-      max-width: 680px; margin: 0 auto 30px; padding: 18px 22px;
-      background: var(--sable); border-left: 5px solid var(--vert); border-radius: 6px;
-      display: flex; gap: 14px; align-items: flex-start;
-    }
-    .confirmation .pastille {
-      flex: 0 0 auto; width: 34px; height: 34px; border-radius: 50%;
-      background: var(--vert); color: var(--fond);
-      display: flex; align-items: center; justify-content: center; font-weight: 700;
-    }
-    .confirmation strong { font-family: "Montserrat", Arial, sans-serif; display: block; margin-bottom: 2px; }
-
-    /* --- Liste d'avis --- */
-    .zone-avis { padding: 30px 20px 70px; }
-    .liste-avis {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px;
-    }
-    .avis {
-      background: var(--sable); border-radius: 10px; padding: 26px 24px;
-      border-top: 4px solid var(--vert); transition: border-color .2s, transform .2s;
-    }
-    .avis:hover { border-top-color: var(--caramel); transform: translateY(-3px); }
-    .avis .note { color: var(--caramel); font-size: 1.3rem; letter-spacing: 2px; margin-bottom: 10px; }
-    .avis blockquote { font-style: italic; margin-bottom: 16px; }
-    .avis .auteur { font-family: "Montserrat", Arial, sans-serif; font-weight: 700; font-size: .95rem; }
-    .avis .date { font-family: "Playfair Display", Georgia, serif; font-style: italic; color: var(--caramel); font-size: .95rem; }
-
-    @media (max-width: 700px) {
-      .formulaire { padding: 24px 18px; }
-      .section-titre { font-size: 1.7rem; }
-    }
-  </style>
-</head>
-<body class="page-livre-or">
-
-  <!-- En-tête -->
-  <header>
-    <div class="conteneur entete">
-      <a href="../index.php" class="logo">Crêperie <span>de Ré</span></a>
-      <nav>
-        <ul>
-          <li><a href="../index.php">Accueil</a></li>
-          <li><a href="nosValeurs.php">Nos valeurs</a></li>
-          <li><a href="carte.html">La carte</a></li>
-          <li><a href="menu-du-jour.html">Menu du jour</a></li>
-          <li><a href="controller_livreOr.php" class="actif">Livre d'or</a></li>
-          <li><a href="contact.html">Contact</a></li>
-        </ul>
-      </nav>
-      <a href="reservation.html" class="bouton">Réserver</a>
-    </div>
-  </header>
 
   <main>
     <!-- Bannière -->
@@ -165,7 +44,7 @@ function etoiles(int $note): string
         </div>
       <?php endif; ?>
 
-      <form class="formulaire" method="post" action="controller_livreOr.php" novalidate>
+      <form class="formulaire" method="post" action="index.php?page=livreor" novalidate>
 
         <!-- Nom -->
         <div class="champ <?= isset($erreurs['nom']) ? 'en-erreur' : '' ?>">
@@ -232,24 +111,7 @@ function etoiles(int $note): string
     </section>
   </main>
 
-  <!-- Pied de page -->
-  <footer>
-    <div class="conteneur pied">
-      <div>
-        <h4>Crêperie de Ré</h4>
-        <p>Adresse à compléter<br>17 – Île de Ré</p>
-      </div>
-      <div>
-        <h4>Horaires</h4>
-        <p>Tous les jours<br>12h – 14h30 · 19h – 22h</p>
-      </div>
-      <div>
-        <h4>Suivez-nous</h4>
-        <p><a href="#">Facebook</a> · <a href="#">Instagram</a> · <a href="#">Twitter</a></p>
-      </div>
-    </div>
-    <p class="copyright">© <?php echo date('Y'); ?> Crêperie de Ré · <a href="mentions-legales.html">Mentions légales</a></p>
-  </footer>
+  <?php require __DIR__ . '/partials/footer.php'; ?>
 
   <script>
     // Compteur de caractères du message
