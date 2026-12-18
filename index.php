@@ -19,8 +19,8 @@ $routes = [
     'livreor'     => 'controllers/controller_livreOr.php',
     'equipe'      => 'controllers/controller_equipe.php',
     'newsletter'  => 'controllers/controller_newsletter.php',
+    'contact'     => 'controllers/controller_contact.php',
     // pages pas encore réalisées
-    'contact'     => 'views/bientot.php',
     'reservation' => 'views/bientot.php',
     'mentions'    => 'views/bientot.php',
 ];
