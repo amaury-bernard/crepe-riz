@@ -17,7 +17,7 @@ class Phototeque
     private const EXCLUS = ['LogoCrepeRiz.jpeg', 'LogoCrepeRizRond.png'];
 
     /**
-     * @return array<int,array{src:string,legende:string}>
+     * @return array<int,array{src:string,legende:string,largeur:int,hauteur:int}>
      */
     public static function getPhotos(): array
     {
@@ -30,9 +30,12 @@ class Phototeque
             if (in_array($nom, self::EXCLUS, true)) {
                 continue;
             }
+            $taille   = @getimagesize($chemin) ?: [4, 3];
             $photos[] = [
                 'src'     => self::DOSSIER_WEB . rawurlencode($nom),
                 'legende' => self::legende($nom),
+                'largeur' => (int) $taille[0],
+                'hauteur' => (int) $taille[1],
             ];
         }
         return $photos;

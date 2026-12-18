@@ -2,7 +2,7 @@
 /**
  * VUE – Accueil
  * Une seule page avec trois parties : vidéo de présentation, nos valeurs, notre équipe.
- * Variable fournie par le contrôleur : $equipe (tableau de Membre)
+ * Variables fournies par le contrôleur : $equipe (tableau de Membre), $clips (vidéos), $affiche
  */
 
 // Échappement pour afficher du texte en toute sécurité
@@ -38,10 +38,18 @@ require __DIR__ . '/partials/header.php';
       </div>
 
       <div class="video-cadre">
-        <video autoplay muted loop playsinline>
-          <source src="assets/video/presentation.mp4" type="video/mp4">
-          Votre navigateur ne peut pas lire cette vidéo.
-        </video>
+        <?php if (!empty($clips)): ?>
+          <!-- Plusieurs clips = un petit montage joué à la suite (voir models/modele_video.php) -->
+          <video id="video-presentation" autoplay muted playsinline<?= count($clips) === 1 ? ' loop' : '' ?>
+                 <?= $affiche !== '' ? 'poster="' . e($affiche) . '"' : '' ?>
+                 data-clips="<?= e(json_encode($clips)) ?>">
+            <source src="<?= e($clips[0]) ?>" type="video/mp4">
+            Votre navigateur ne peut pas lire cette vidéo.
+          </video>
+          <button type="button" class="video-pause" aria-label="Mettre la vidéo en pause">❚❚</button>
+        <?php else: ?>
+          <p class="video-vide">La vidéo arrive bientôt.</p>
+        <?php endif; ?>
       </div>
     </section>
 
@@ -128,7 +136,7 @@ require __DIR__ . '/partials/header.php';
           <?php endif; ?>
           <div class="infos">
             <h3><?= e($membre->getNom()) ?></h3>
-            <p class="accent role"><?= e($membre->getRole()) ?></p>
+            <p class="role"><?= e($membre->getRole()) ?></p>
             <p><?= e($membre->getDescription()) ?></p>
             <p class="specialite"><strong>Sa préférée&nbsp;:</strong> <?= e($membre->getSpecialite()) ?></p>
           </div>
@@ -146,6 +154,37 @@ require __DIR__ . '/partials/header.php';
   </main>
 
   <?php require __DIR__ . '/partials/footer.php'; ?>
+
+  <script>
+    // Vidéo de présentation : enchaîne les clips, avec un bouton pause
+    (function () {
+      var video = document.getElementById('video-presentation');
+      if (!video) return;
+      var clips = JSON.parse(video.dataset.clips || '[]');
+      var bouton = document.querySelector('.video-pause');
+      var i = 0;
+
+      if (clips.length > 1) {
+        video.addEventListener('ended', function () {
+          i = (i + 1) % clips.length;
+          video.src = clips[i];
+          video.play();
+        });
+      }
+
+      // Respect de « réduire les animations » : pas de lecture automatique
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { video.pause(); }
+
+      function majBouton() {
+        bouton.textContent = video.paused ? '▶' : '❚❚';
+        bouton.setAttribute('aria-label', video.paused ? 'Lire la vidéo' : 'Mettre la vidéo en pause');
+      }
+      bouton.addEventListener('click', function () { if (video.paused) { video.play(); } else { video.pause(); } });
+      video.addEventListener('play', majBouton);
+      video.addEventListener('pause', majBouton);
+      majBouton();
+    })();
+  </script>
 
 </body>
 </html>

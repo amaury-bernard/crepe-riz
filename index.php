@@ -16,6 +16,7 @@ $routes = [
     'menu'        => 'views/menu-du-jour.php',
     'phototeque'  => 'controllers/phototeque_controller.php',
     'fournisseurs'=> 'controllers/controller_fournisseurs.php',
+    'recompenses' => 'controllers/controller_recompenses.php',
     'livreor'     => 'controllers/controller_livreOr.php',
     'newsletter'  => 'controllers/controller_newsletter.php',
     'contact'     => 'controllers/controller_contact.php',
