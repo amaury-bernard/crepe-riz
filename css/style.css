@@ -522,3 +522,65 @@ outline: none; border-color: var(--vert); box-shadow: 0 0 0 3px rgba(94, 116, 10
 .fournisseur .contenu { padding: 1.25rem 1.5rem 1.5rem; }
 .fournisseur .produit { font-size: .8rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; opacity: .7; margin: 0 0 .25rem; }
 .fournisseur .lieu { font-size: .9rem; opacity: .75; margin: 0 0 .75rem; }
+
+/* ===== Réservation ===== */
+.reservation {
+  display: grid; grid-template-columns: 2fr 1fr; gap: 40px;
+  padding: 60px 20px 70px; align-items: start;
+}
+.reservation .formulaire { max-width: none; margin: 0; }
+.reservation .formulaire h2 { font-size: 1.8rem; margin-bottom: 20px; }
+.champs-trois { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 18px; }
+.champ input[type="date"] {
+  width: 100%; padding: 12px 14px; border: 1px solid #d3cdc2; border-radius: 6px;
+  background: var(--fond); color: var(--texte); font: inherit;
+}
+.champ input[type="date"]:focus { outline: none; border-color: var(--vert); box-shadow: 0 0 0 3px rgba(94, 116, 102, .25); }
+.reservation .champ input, .reservation .champ select, .reservation .champ textarea { font: inherit; }
+.reservation .champ textarea { min-height: 90px; }
+.alerte { background: #f6e3df; padding: 12px 14px; border-radius: 6px; margin-bottom: 18px; }
+.reservation-infos .info-contact { border-left: 4px solid var(--caramel); padding: 4px 0 4px 18px; margin-bottom: 26px; }
+.reservation-infos h3 { font-size: 1.15rem; margin-bottom: 4px; }
+
+.recap {
+  background: var(--sable); border-top: 4px solid var(--vert); border-radius: 10px;
+  padding: 36px 32px; text-align: center;
+}
+.recap .pastille {
+  display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px;
+  border-radius: 50%; background: var(--vert); color: var(--fond); font-size: 1.5rem; margin-bottom: 12px;
+}
+.recap h2 { font-size: 2rem; margin-bottom: 8px; }
+.recap dl {
+  display: grid; grid-template-columns: auto 1fr; gap: 10px 20px; text-align: left;
+  max-width: 380px; margin: 24px auto; padding: 20px 24px; background: var(--fond); border-radius: 8px;
+}
+.recap dt { font-family: "Montserrat", Arial, sans-serif; font-weight: 700; font-size: .85rem; color: var(--vert); }
+.recap .ref { font-family: "Playfair Display", Georgia, serif; font-style: italic; color: var(--caramel); font-size: 1.15rem; }
+.recap .mention { margin-bottom: 20px; }
+
+/* ===== Mentions légales ===== */
+.mentions { max-width: 860px; padding: 50px 20px 70px; }
+.sommaire { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 40px; }
+.sommaire a {
+  padding: 7px 16px; border-radius: 999px; border: 2px solid var(--vert); color: var(--vert);
+  font-family: "Montserrat", Arial, sans-serif; font-weight: 700; font-size: .82rem;
+}
+.sommaire a:hover { background: var(--caramel); border-color: var(--caramel); color: var(--fond); }
+.mentions section { margin-bottom: 40px; scroll-margin-top: 20px; }
+.mentions h2 { font-size: 1.7rem; margin-bottom: 12px; padding-bottom: 6px; border-bottom: 2px solid var(--caramel); }
+.mentions p { margin-bottom: 12px; }
+.mentions a:not(.sommaire a) { color: var(--vert); text-decoration: underline; }
+.tableau-donnees { width: 100%; border-collapse: collapse; margin: 10px 0 18px; font-size: .92rem; }
+.tableau-donnees th {
+  background: var(--vert); color: var(--fond); text-align: left; padding: 10px 12px;
+  font-family: "Montserrat", Arial, sans-serif; font-size: .82rem;
+}
+.tableau-donnees td { padding: 10px 12px; border-bottom: 1px solid #d3cdc2; vertical-align: top; }
+.tableau-donnees tbody tr:nth-child(even) { background: var(--sable); }
+
+@media (max-width: 900px) {
+  .reservation { grid-template-columns: 1fr; }
+  .champs-trois { grid-template-columns: 1fr; }
+  .tableau-donnees { display: block; overflow-x: auto; }
+}

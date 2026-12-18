@@ -19,9 +19,8 @@ $routes = [
     'livreor'     => 'controllers/controller_livreOr.php',
     'newsletter'  => 'controllers/controller_newsletter.php',
     'contact'     => 'controllers/controller_contact.php',
-    // pages pas encore réalisées
-    'reservation' => 'views/bientot.php',
-    'mentions'    => 'views/bientot.php',
+    'reservation' => 'controllers/controller_reservation.php',
+    'mentions'    => 'views/mentions.php',
 ];
 
 $page = (string) ($_GET['page'] ?? 'accueil');
