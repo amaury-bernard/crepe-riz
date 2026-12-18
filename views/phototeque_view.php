@@ -1,8 +1,9 @@
 <?php
-/**
- * VUE – Photothèque
- * Variable fournie par le contrôleur : $photos (liste de ['src' => ..., 'legende' => ...])
- */
+// Récupère automatiquement toutes les images du dossier ../assets
+$dossier = __DIR__ . '/../photos/';
+$urlBase = '../photos/';
+$photos  = glob($dossier . '*.{jpg,jpeg,png,webp,gif,avif,JPG,JPEG,PNG,WEBP}', GLOB_BRACE) ?: [];
+natcasesort($photos);
 
 $titrePage  = 'Photothèque';
 $pageActive = 'phototeque';
